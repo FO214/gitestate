@@ -183,9 +183,9 @@ async function githubFetch<T>(
     }
   }
 
-  const headers: HeadersInit = {
+  const headers: Record<string, string> = {
     Accept: 'application/vnd.github.v3+json',
-    ...options.headers,
+    ...(options.headers as Record<string, string>),
   };
 
   if (token) {
